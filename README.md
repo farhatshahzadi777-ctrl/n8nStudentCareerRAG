@@ -1,5 +1,6 @@
 # n8nStudentCareerRAG
-# n8n Student Career RAG
+Watch the demo of the **Student Career RAG Agent workflow** here:
+[Watch the Student Career RAG Video](https://drive.google.com/file/d/1FJVNZrU1lKpMnwQ6OdoM5RIGYTGLZ7Ng/view?usp=sharing)
 
 A **Student Career Guidance RAG Agent** created in **n8n**.  
 
