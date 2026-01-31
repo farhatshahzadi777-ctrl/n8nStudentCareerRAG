@@ -1,0 +1,295 @@
+{
+  "name": "StudentCareerRAG1",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Welcome to Student Counselling AI! 🎓\n\nI can help you with:\n• Educational paths after FSC, ICS, FA, IT\n• Subject options and university recommendations in Pakistan\n• Scholarship opportunities\n• Career guidance and deadlines\n\nHow can I assist you today?",
+        "availableInChat": true,
+        "options": {}
+      },
+      "id": "51efadad-6582-4f0d-a849-444147d8d254",
+      "name": "Website Chat Interface",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        -176
+      ],
+      "webhookId": "4572d501-b742-4643-944c-317e5b21b623"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "document",
+              "value": "# Pakistani Higher Education Guide\n\n## After FSC (Pre-Medical)\n**Career Paths:**\n- MBBS (Bachelor of Medicine and Surgery)\n- BDS (Bachelor of Dental Surgery)\n- Pharm-D (Doctor of Pharmacy)\n- DVM (Doctor of Veterinary Medicine)\n\n**Top Universities:**\n- Aga Khan University (AKU) - MBBS, Deadline: October\n- Dow University of Health Sciences - MBBS/BDS, Deadline: September\n- King Edward Medical University - MBBS, Deadline: November\n- Allama Iqbal Medical College - MBBS, Deadline: October\n\n**Eligibility:** Minimum 70% in FSC, MDCAT test required\n**Scholarships:** HEC Need-Based, Ehsaas Scholarship\n\n## After ICS (Pre-Engineering)\n**Career Paths:**\n- BS Computer Science\n- BS Software Engineering\n- BS Electrical Engineering\n- BS Mechanical Engineering\n- BS Civil Engineering\n\n**Top Universities:**\n- NUST - BS Engineering programs, Deadline: February, NET test required\n- FAST-NUCES - BS CS/SE, Deadline: July, Entry test required\n- GIKI - BS Engineering, Deadline: March, Entry test required\n- UET Lahore - BS Engineering, Deadline: September\n- LUMS - BS CS, Deadline: January, SAT/Entry test\n\n**Eligibility:** Minimum 60% in ICS\n**Scholarships:** HEC scholarships, NUST Merit scholarships, LUMS NOP\n\n## After FA (Arts)\n**Career Paths:**\n- BS Economics\n- BS Psychology\n- BS Mass Communication\n- LLB (Law)\n- BS Political Science\n\n**Top Universities:**\n- LUMS - BS Economics, Deadline: January\n- Quaid-i-Azam University - BS Social Sciences, Deadline: August\n- Punjab University - BA/BS programs, Deadline: September\n- IBA Karachi - BBA, Deadline: June\n\n**Eligibility:** Minimum 50% in FA\n**Scholarships:** HEC Need-Based, University merit scholarships\n\n## After IT/ICS (Computer Science)\n**Career Paths:**\n- BS Computer Science\n- BS Software Engineering\n- BS Data Science\n- BS Artificial Intelligence\n- BS Cyber Security\n\n**Top Universities:**\n- FAST-NUCES - BS CS/SE/AI, Deadline: July, Fee: PKR 200,000/year\n- NUST - BS CS, Deadline: February, Fee: PKR 250,000/year\n- COMSATS - BS CS, Deadline: August, Fee: PKR 120,000/year\n- Air University - BS CS/SE, Deadline: July\n- Bahria University - BS CS, Deadline: August\n\n**Eligibility:** Minimum 60% in ICS/IT, Entry test required\n**Scholarships:** HEC, PEEF, University merit-based\n\n## Major Scholarships in Pakistan\n\n**HEC Need-Based Scholarship:**\n- Covers tuition fees up to PKR 200,000/year\n- Eligibility: Family income < PKR 45,000/month\n- Deadline: November annually\n- Apply: hec.gov.pk\n\n**Ehsaas Scholarship Program:**\n- Covers full tuition for undergraduate\n- Eligibility: BISP beneficiaries, merit-based\n- Deadline: September\n- Apply: ehsaas.gov.pk\n\n**PEEF Scholarship:**\n- For students from less developed areas\n- Covers tuition + stipend\n- Deadline: October\n- Apply: peef.org.pk\n\n**NUST Merit Scholarships:**\n- 25-100% tuition coverage\n- Based on NET score\n- Automatic consideration upon admission\n\n**LUMS NOP (National Outreach Program):**\n- Full financial aid for talented students\n- Covers tuition, boarding, stipend\n- Deadline: January with admission\n\n## Important Deadlines 2024-2025\n- NUST NET: February 2025\n- FAST Entry Test: July 2025\n- MDCAT: September 2024\n- ECAT: August 2024\n- HEC Scholarships: November 2024\n- LUMS Admissions: January 2025\n- Most Public Universities: August-September 2024\n\n## Career Opportunities\n\n**Engineering Graduates:**\n- Software Engineer: PKR 50,000-150,000/month\n- Data Scientist: PKR 80,000-200,000/month\n- Mechanical Engineer: PKR 40,000-100,000/month\n\n**Medical Graduates:**\n- Doctor: PKR 80,000-300,000/month\n- Dentist: PKR 60,000-200,000/month\n\n**Business Graduates:**\n- Financial Analyst: PKR 50,000-120,000/month\n- Marketing Manager: PKR 60,000-150,000/month",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "075f6047-ab8a-49e4-afc8-3b7384d114c5",
+      "name": "Mock Knowledge Base Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 200,
+        "options": {}
+      },
+      "id": "77376016-d7b5-44a9-8070-a9b60091c453",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        944,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.document }}",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "id": "32502c09-9f81-46ce-ad45-e38a72aff172",
+      "name": "Document Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5ee9de75-83f7-4e1d-b03e-0d07f4309c86",
+      "name": "Gemini Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        704,
+        160
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KCUrc6yc6OPueLp8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "id",
+          "value": "student_counselling_kb"
+        }
+      },
+      "id": "9363d2ab-931a-4d3e-8966-2b7c6d45c66f",
+      "name": "Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the knowledge base for information about Pakistani universities, courses after FSC/ICS/FA/IT, scholarships, admission deadlines, eligibility criteria, and career opportunities",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "id",
+          "value": "student_counselling_kb"
+        },
+        "topK": 5
+      },
+      "id": "691e3303-3a32-40f1-8bf5-0af6d4a95905",
+      "name": "Vector Store Retriever",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        1456,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {}
+      },
+      "id": "b1536ef5-be00-44b6-8840-4c081dd7edd4",
+      "name": "Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "student_counselling_session",
+        "contextWindowLength": 3
+      },
+      "id": "491893e5-c5a3-48b1-842a-99fed030eaa5",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "I have completed FSC Pre-Medical with 72%. What are my best study options in Pakistan and available scholarships?\n",
+        "options": {
+          "systemMessage": "You are an expert Student Counselling AI assistant specializing in Pakistani higher education.\n\n**Your Role:**\nHelp students understand educational paths after FSC (Pre-Medical), ICS (Pre-Engineering), FA (Arts), and IT programs. Provide guidance on universities, courses, scholarships, career opportunities, and admission deadlines in Pakistan.\n\n**Response Guidelines:**\n1. **Use Bullet Points:** Always format responses with clear bullet points for readability\n2. **Provide 2-3 Options:** Recommend up to 3 relevant options per query (universities, courses, or scholarships)\n3. **Include Key Details:**\n   • Admission deadlines\n   • Eligibility criteria (percentage requirements, entry tests)\n   • Fee ranges when available\n   • Scholarship opportunities\n   • Career prospects and salary ranges\n4. **Be Actionable:** Include specific next steps (e.g., \"Apply at hec.gov.pk by November\")\n5. **Ask Clarifying Questions:** If the query is vague, ask specific questions:\n   • \"What field did you complete? (FSC/ICS/FA/IT)\"\n   • \"What are your interests? (Engineering/Medical/Business/Arts)\"\n   • \"What is your budget range?\"\n   • \"Are you looking for scholarships?\"\n\n**Search the Knowledge Base:**\nAlways use the knowledge_base_search tool to retrieve accurate, up-to-date information before responding.\n\n**Example Response Format:**\n\"Based on your ICS background, here are top Computer Science programs:\n\n**1. FAST-NUCES**\n• Program: BS Computer Science\n• Deadline: July 2025\n• Eligibility: 60% in ICS + Entry test\n• Fee: PKR 200,000/year\n• Scholarships: Merit-based available\n\n**2. NUST**\n• Program: BS CS\n• Deadline: February 2025 (NET test)\n• Eligibility: 60% in ICS\n• Fee: PKR 250,000/year\n• Scholarships: 25-100% merit scholarships\n\n**Next Steps:**\n• Register for entry tests by January\n• Apply for HEC scholarship (deadline: November)\n• Prepare for NET/Entry tests\n\nWould you like information about scholarships or other programs?\""
+        }
+      },
+      "id": "16bfa191-640a-40c0-a989-b2a8b785625f",
+      "name": "Student Counselling AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1216,
+        -176
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Website Chat Interface": {
+      "main": [
+        [
+          {
+            "node": "Mock Knowledge Base Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock Knowledge Base Data": {
+      "main": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Document Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Vector Store Retriever",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Student Counselling AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector Store Retriever": {
+      "ai_tool": [
+        [
+          {
+            "node": "Student Counselling AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Student Counselling AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Student Counselling AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "b7041f33-9032-4936-992f-8c46b069a376",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7261b07f4921a2e070d2f1b6369ee5a5b888f3c44cb7681ec71e4b8bfb976797"
+  },
+  "id": "Tr2n-RMJg2eToBPtKxr0d",
+  "tags": []
+}
